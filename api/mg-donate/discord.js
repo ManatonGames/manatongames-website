@@ -112,9 +112,9 @@ export default async function handler(req, res) {
         // GENERATE NOTIFICATION IMAGE URL
         // ==========================================
 
-        const imageURL = new URL(
-            "https://manatongames.vercel.app/api/mg-donate/notification-image"
-        );
+       const imageURL = new URL(
+    "https://mg-donate-notification-image.manatongames.workers.dev/"
+);
 
         imageURL.searchParams.set(
             "donor",
