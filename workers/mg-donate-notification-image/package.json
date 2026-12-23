@@ -1,0 +1,8 @@
+{
+  "name": "mg-donate-notification-image",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@cf-wasm/resvg": "^0.2.0"
+  }
+}
