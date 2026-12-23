@@ -6,10 +6,6 @@ import { ImageResponse } from "@vercel/og";
 // DONATION NOTIFICATION IMAGE
 // ==========================================
 
-export const config = {
-    runtime: "edge"
-};
-
 export default async function handler(req) {
 
     try {
