@@ -40,7 +40,7 @@ export default async function handler(req, res) {
         // AUTHENTICATION
         // ==========================================
 
-        const requestToken = req.headers["x-mg-token"];
+        const requestToken = req.headers["x-api-key"];
 
         if (
             typeof requestToken !== "string" ||
