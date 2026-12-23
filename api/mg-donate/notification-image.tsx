@@ -6,11 +6,12 @@ import { ImageResponse } from "@vercel/og";
 // DONATION NOTIFICATION IMAGE
 // ==========================================
 
-export default async function handler(req) {
+export default {
+    async fetch(request: Request) {
 
     try {
 
-        const { searchParams } = new URL(req.url);
+        const { searchParams } = new URL(request.url);
 
         const donor = searchParams.get("donor");
         const recipient = searchParams.get("recipient");
@@ -271,4 +272,4 @@ export default async function handler(req) {
         });
 
     }
-}
+};
