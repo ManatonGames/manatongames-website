@@ -27,7 +27,7 @@ export default async function handler(req, res) {
             process.env.MG_DONATE_DISCORD_WEBHOOK;
 
         const SECRET_TOKEN =
-            process.env.MG_DONATE_WEBHOOK_TOKEN;
+            process.env.MG_DONATE_WEBHOOK_TOKEN_2;
 
         if (!WEBHOOK_URL || !SECRET_TOKEN) {
             return res.status(503).json({
