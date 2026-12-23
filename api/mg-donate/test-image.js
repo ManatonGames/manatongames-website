@@ -1,6 +1,10 @@
 
 export default async function handler(req, res) {
 
+    // ==========================================
+    // METHOD VALIDATION
+    // ==========================================
+
     if (req.method !== "POST") {
         return res.status(405).json({
             success: false,
@@ -10,15 +14,43 @@ export default async function handler(req, res) {
 
     try {
 
+        // ==========================================
+        // ENVIRONMENT VARIABLES
+        // ==========================================
+
         const TEST_WEBHOOK =
             process.env.MG_DONATE_TEST_DISCORD_WEBHOOK;
 
-        if (!TEST_WEBHOOK) {
+        const SECRET_TOKEN =
+            process.env.MG_DONATE_DISCORD_WEBHOOK_2;
+
+        if (!TEST_WEBHOOK || !SECRET_TOKEN) {
             return res.status(503).json({
                 success: false,
-                error: "Test webhook is not configured."
+                error: "Test integration is not configured."
             });
         }
+
+        // ==========================================
+        // AUTHENTICATION
+        // ==========================================
+
+        const requestToken = req.headers["x-api-key"];
+
+        if (
+            typeof requestToken !== "string" ||
+            requestToken.length !== SECRET_TOKEN.length ||
+            requestToken !== SECRET_TOKEN
+        ) {
+            return res.status(401).json({
+                success: false,
+                error: "Unauthorized."
+            });
+        }
+
+        // ==========================================
+        // GENERATE NOTIFICATION IMAGE URL
+        // ==========================================
 
         const imageURL = new URL(
             "https://mg-donate-notification-image.manatongames.workers.dev/"
@@ -38,31 +70,48 @@ export default async function handler(req, res) {
             "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-310966282D3529E36976BF6B07B1DC90-Png/150/150/AvatarHeadshot/Webp/noFilter"
         );
 
+        // ==========================================
+        // DISCORD EMBED
+        // ==========================================
+
+        const discordPayload = {
+            username: "MG DONATE TEST",
+
+            allowed_mentions: {
+                parse: []
+            },
+
+            embeds: [{
+                color: 0x2563EB,
+
+                author: {
+                    name: "MG DONATE | Image Test"
+                },
+
+                image: {
+                    url: imageURL.toString()
+                },
+
+                footer: {
+                    text: "MANATON GAMES • TEST"
+                }
+            }]
+        };
+
+        // ==========================================
+        // SEND TO TEST DISCORD WEBHOOK
+        // ==========================================
+
         const discordResponse = await fetch(
             TEST_WEBHOOK,
             {
                 method: "POST",
+
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({
-                    username: "MG DONATE TEST",
-                    allowed_mentions: {
-                        parse: []
-                    },
-                    embeds: [{
-                        color: 0x2563EB,
-                        author: {
-                            name: "MG DONATE | Image Test"
-                        },
-                        image: {
-                            url: imageURL.toString()
-                        },
-                        footer: {
-                            text: "MANATON GAMES • TEST"
-                        }
-                    }]
-                })
+
+                body: JSON.stringify(discordPayload)
             }
         );
 
@@ -72,6 +121,10 @@ export default async function handler(req, res) {
             );
         }
 
+        // ==========================================
+        // SUCCESS
+        // ==========================================
+
         return res.status(200).json({
             success: true,
             message: "Test image sent successfully."
@@ -80,7 +133,7 @@ export default async function handler(req, res) {
     } catch (error) {
 
         console.error(
-            "[MG DONATE TEST]",
+            "[MG DONATE TEST] Discord API Error:",
             error.message
         );
 
