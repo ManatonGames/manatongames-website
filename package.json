@@ -5,6 +5,7 @@
   "private": true,
   "dependencies": {
     "@neondatabase/serverless": "^1.0.0",
-    "@vercel/og": "^0.8.5"
+    "@vercel/og": "^0.8.5",
+    "react": "^19.0.0"
   }
 }
