@@ -19,22 +19,23 @@ export default async function handler(req, res) {
 
     try {
 
-        // ==========================================
-        // ENVIRONMENT VARIABLES
-        // ==========================================
+        
+// ==========================================
+// ENVIRONMENT VARIABLES
+// ==========================================
 
-        const WEBHOOK_URL =
-            process.env.MG_DONATE_DISCORD_WEBHOOK;
+const WEBHOOK_URL =
+    process.env.MG_DONATE_DISCORD_WEBHOOK;
 
-        const SECRET_TOKEN =
-            process.env.MG_DONATE_WEBHOOK_TOKEN_2;
+const SECRET_TOKEN =
+    process.env.MG_DONATE_DISCORD_WEBHOOK_2;
 
-        if (!WEBHOOK_URL || !SECRET_TOKEN) {
-            return res.status(503).json({
-                success: false,
-                error: "Discord integration is not configured."
-            });
-        }
+if (!WEBHOOK_URL || !SECRET_TOKEN) {
+    return res.status(503).json({
+        success: false,
+        error: "Discord integration is not configured."
+    });
+}
 
         // ==========================================
         // AUTHENTICATION
