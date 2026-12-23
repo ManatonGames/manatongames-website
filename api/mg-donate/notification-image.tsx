@@ -6,8 +6,7 @@ import { ImageResponse } from "@vercel/og";
 // DONATION NOTIFICATION IMAGE
 // ==========================================
 
-export default {
-    async fetch(request: Request) {
+export default async function handler(request: Request) {
 
     try {
 
@@ -271,6 +270,5 @@ export default {
             status: 500
         });
 
-     }
-    }
-};
+         }
+}
