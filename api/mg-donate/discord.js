@@ -19,23 +19,22 @@ export default async function handler(req, res) {
 
     try {
 
-        
-// ==========================================
-// ENVIRONMENT VARIABLES
-// ==========================================
+        // ==========================================
+        // ENVIRONMENT VARIABLES
+        // ==========================================
 
-const WEBHOOK_URL =
-    process.env.MG_DONATE_DISCORD_WEBHOOK;
+        const WEBHOOK_URL =
+            process.env.MG_DONATE_DISCORD_WEBHOOK;
 
-const SECRET_TOKEN =
-    process.env.MG_DONATE_DISCORD_WEBHOOK_2;
+        const SECRET_TOKEN =
+            process.env.MG_DONATE_DISCORD_WEBHOOK_2;
 
-if (!WEBHOOK_URL || !SECRET_TOKEN) {
-    return res.status(503).json({
-        success: false,
-        error: "Discord integration is not configured."
-    });
-}
+        if (!WEBHOOK_URL || !SECRET_TOKEN) {
+            return res.status(503).json({
+                success: false,
+                error: "Discord integration is not configured."
+            });
+        }
 
         // ==========================================
         // AUTHENTICATION
@@ -109,61 +108,66 @@ if (!WEBHOOK_URL || !SECRET_TOKEN) {
             throw new Error("Roblox avatar unavailable.");
         }
 
-// ==========================================
-// ROBUX SYMBOL
-// ==========================================
+        // ==========================================
+        // GENERATE NOTIFICATION IMAGE URL
+        // ==========================================
 
-const ROBUX_SYMBOL = String.fromCodePoint(0xE002);
+        const imageURL = new URL(
+            "https://manatongames.vercel.app/api/mg-donate/notification-image"
+        );
 
-// ==========================================
-// DISCORD EMBED
-// ==========================================
+        imageURL.searchParams.set(
+            "donor",
+            donor.username
+        );
 
-        
-const discordPayload = {
-    username: "MG DONATE",
+        imageURL.searchParams.set(
+            "recipient",
+            recipient.username
+        );
 
-    allowed_mentions: {
-        parse: []
-    },
+        imageURL.searchParams.set(
+            "amount",
+            String(amount)
+        );
 
-    embeds: [{
-        color: 0x2563EB,
+        imageURL.searchParams.set(
+            "donorAvatar",
+            donorAvatar.imageUrl
+        );
 
-        author: {
-            name: "MG DONATE | New Donation"
-        },
+        imageURL.searchParams.set(
+            "recipientAvatar",
+            recipientAvatar.imageUrl
+        );
 
-        description:
-    `**Donated ${ROBUX_SYMBOL} ${amount.toLocaleString("en-US")} to**`,
+        // ==========================================
+        // DISCORD EMBED
+        // ==========================================
 
-        fields: [
-            {
-                name: "Donor",
-                value: `@${donor.username}`,
-                inline: true
+        const discordPayload = {
+            username: "MG DONATE",
+
+            allowed_mentions: {
+                parse: []
             },
-            {
-                name: "Recipient",
-                value: `@${recipient.username}`,
-                inline: true
-            }
-        ],
 
-        thumbnail: {
-            url: recipientAvatar.imageUrl
-        },
+            embeds: [{
+                color: 0x2563EB,
 
-        image: {
-            url: donorAvatar.imageUrl
-        },
+                author: {
+                    name: "MG DONATE | New Donation"
+                },
 
-        footer: {
-            text: "MANATON GAMES • MG DONATE"
-        }
-    }]
-};
+                image: {
+                    url: imageURL.toString()
+                },
 
+                footer: {
+                    text: "MANATON GAMES • MG DONATE"
+                }
+            }]
+        };
 
         // ==========================================
         // SEND TO DISCORD
@@ -210,5 +214,4 @@ const discordPayload = {
         });
 
     }
-
 }
