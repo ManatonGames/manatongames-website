@@ -109,9 +109,15 @@ if (!WEBHOOK_URL || !SECRET_TOKEN) {
             throw new Error("Roblox avatar unavailable.");
         }
 
-        // ==========================================
-        // DISCORD EMBED
-        // ==========================================
+// ==========================================
+// ROBUX SYMBOL
+// ==========================================
+
+const ROBUX_SYMBOL = String.fromCodePoint(0xE002);
+
+// ==========================================
+// DISCORD EMBED
+// ==========================================
 
         
 const discordPayload = {
