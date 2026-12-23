@@ -3,6 +3,7 @@
   "name": "manatongames-website",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "dependencies": {
     "@neondatabase/serverless": "^1.0.0",
     "@vercel/og": "^0.8.5",
