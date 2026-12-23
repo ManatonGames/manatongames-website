@@ -163,9 +163,22 @@ export default async function handler(req) {
                                 color: "#60a5fa"
                             }}
                         >
-                            <span style={{ marginRight: "12px" }}>
-                                ◆
-                            </span>
+                            
+<svg
+    width="52"
+    height="52"
+    viewBox="0 0 100 100"
+    style={{ marginRight: "12px" }}
+>
+    <path
+        d="M50 5 L95 30 L95 70 L50 95 L5 70 L5 30 Z"
+        fill="#60a5fa"
+    />
+    <path
+        d="M50 27 L73 40 L73 60 L50 73 L27 60 L27 40 Z"
+        fill="#0f172a"
+    />
+</svg>
 
                             {amount.toLocaleString("en-US")}
                         </div>
