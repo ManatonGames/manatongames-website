@@ -1,4 +1,3 @@
-
 {
   "compilerOptions": {
     "target": "ES2020",
@@ -9,8 +8,8 @@
     "noEmit": true,
     "strict": false,
     "skipLibCheck": true,
-    "allowJs": true
-    "esModuleInterop": true,
+    "allowJs": true,
+    "esModuleInterop": true
   },
   "include": ["api/**/*.ts", "api/**/*.tsx"]
 }
