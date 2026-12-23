@@ -113,56 +113,51 @@ if (!WEBHOOK_URL || !SECRET_TOKEN) {
         // DISCORD EMBED
         // ==========================================
 
-        const discordPayload = {
+        
+const discordPayload = {
+    username: "MG DONATE",
 
-            username: "MG DONATE",
+    allowed_mentions: {
+        parse: []
+    },
 
-            allowed_mentions: {
-                parse: []
+    embeds: [{
+        color: 0x2563EB,
+
+        author: {
+            name: "MG DONATE | New Donation"
+        },
+
+        description:
+    `**Donated ${ROBUX_SYMBOL} ${amount.toLocaleString("en-US")} to**`,
+
+        fields: [
+            {
+                name: "Donor",
+                value: `@${donor.username}`,
+                inline: true
             },
+            {
+                name: "Recipient",
+                value: `@${recipient.username}`,
+                inline: true
+            }
+        ],
 
-            embeds: [{
+        thumbnail: {
+            url: recipientAvatar.imageUrl
+        },
 
-                color: 0x2563EB,
+        image: {
+            url: donorAvatar.imageUrl
+        },
 
-                author: {
-                    name: "MG DONATE | New Donation",
-                    icon_url: donorAvatar.imageUrl
-                },
+        footer: {
+            text: "MANATON GAMES • MG DONATE"
+        }
+    }]
+};
 
-                fields: [
-
-                    {
-                        name: donor.username,
-                        value: "Donated",
-                        inline: true
-                    },
-
-                    {
-                        name: `💰 R$ ${amount.toLocaleString("en-US")}`,
-                        value: "to",
-                        inline: true
-                    },
-
-                    {
-                        name: recipient.username,
-                        value: "Recipient",
-                        inline: true
-                    }
-
-                ],
-
-                thumbnail: {
-                    url: recipientAvatar.imageUrl
-                },
-
-                footer: {
-                    text: "MANATON GAMES • MG DONATE"
-                }
-
-            }]
-
-        };
 
         // ==========================================
         // SEND TO DISCORD
