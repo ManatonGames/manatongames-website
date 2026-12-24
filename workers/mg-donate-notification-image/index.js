@@ -1,5 +1,6 @@
 import { Resvg } from "@cf-wasm/resvg/workerd";
 import fontData from "./fonts/NotoSans-Regular.ttf";
+import fontBoldData from "./fonts/NotoSans-Bold.ttf";
 
 function escapeXml(value) {
   return String(value).replace(/[<>&"'`]/g, (char) => ({
@@ -182,9 +183,12 @@ export default {
     value: 1200
   },
   font: {
-    fontBuffers: [new Uint8Array(fontData)],
-    defaultFontFamily: "Noto Sans"
-  }
+  fontBuffers: [
+    new Uint8Array(fontData),
+    new Uint8Array(fontBoldData)
+  ],
+  defaultFontFamily: "Noto Sans"
+}
 });
 
       const rendered = renderer.render();
