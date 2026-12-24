@@ -1,4 +1,5 @@
 import { Resvg } from "@cf-wasm/resvg/workerd";
+import fontData from "./fonts/NotoSans-Regular.ttf";
 
 function escapeXml(value) {
   return String(value).replace(/[<>&"'`]/g, (char) => ({
@@ -137,37 +138,37 @@ export default {
           </defs>
 
           <text x="190" y="330" text-anchor="middle"
-                font-family="Arial" font-size="27"
+                font-family="Noto Sans" font-size="27"
                 font-weight="bold" fill="#ffffff">
             ${escapeXml(donor)}
           </text>
 
           <text x="1010" y="330" text-anchor="middle"
-                font-family="Arial" font-size="27"
+                font-family="Noto Sans" font-size="27"
                 font-weight="bold" fill="#ffffff">
             ${escapeXml(recipient)}
           </text>
 
           <text x="600" y="130" text-anchor="middle"
-                font-family="Arial" font-size="25"
+                font-family="Noto Sans" font-size="25"
                 font-weight="bold" fill="#94a3b8">
             DONATED
           </text>
 
           <text x="600" y="225" text-anchor="middle"
-                font-family="Arial" font-size="64"
+                font-family="Noto Sans" font-size="64"
                 font-weight="bold" fill="#60a5fa">
             ${amount.toLocaleString("en-US")} R$
           </text>
 
           <text x="600" y="275" text-anchor="middle"
-                font-family="Arial" font-size="22"
+                font-family="Noto Sans" font-size="22"
                 fill="#94a3b8">
             TO
           </text>
 
           <text x="600" y="410" text-anchor="middle"
-                font-family="Arial" font-size="19"
+                font-family="Noto Sans" font-size="19"
                 font-weight="bold" letter-spacing="3"
                 fill="#64748b">
             MANATON GAMES • MG DONATE
@@ -176,11 +177,15 @@ export default {
       `;
 
       const renderer = await Resvg.async(svg, {
-        fitTo: {
-          mode: "width",
-          value: 1200
-        }
-      });
+  fitTo: {
+    mode: "width",
+    value: 1200
+  },
+  font: {
+    fontBuffers: [new Uint8Array(fontData)],
+    defaultFontFamily: "Noto Sans"
+  }
+});
 
       const rendered = renderer.render();
 
