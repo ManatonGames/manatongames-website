@@ -61,14 +61,14 @@ export default async function handler(req, res) {
         imageURL.searchParams.set("amount", "100000");
 
         imageURL.searchParams.set(
-            "donorAvatar",
-            "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B58885F33295F277162B6F05D0FDD612-Png/150/150/AvatarHeadshot/Webp/noFilter"
-        );
+    "donorAvatar",
+    "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B58885F33295F277162B6F05D0FDD612-Png/150/150/AvatarHeadshot/Png/noFilter"
+);
 
-        imageURL.searchParams.set(
-            "recipientAvatar",
-            "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-310966282D3529E36976BF6B07B1DC90-Png/150/150/AvatarHeadshot/Webp/noFilter"
-        );
+imageURL.searchParams.set(
+    "recipientAvatar",
+    "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-310966282D3529E36976BF6B07B1DC90-Png/150/150/AvatarHeadshot/Png/noFilter"
+);
 
         // ==========================================
         // DISCORD EMBED
