@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "@cf-wasm/resvg": "^0.2.0"
+    "@cf-wasm/resvg": "^0.5.1"
   }
 }
