@@ -209,10 +209,12 @@ export default {
       }
 
     } catch (error) {
-      return new Response(
-        "Image generation failed.",
-        { status: 500 }
-      );
-    }
+  console.error("MG DONATE PNG ERROR:", error);
+
+  return new Response(
+    "Image generation failed.",
+    { status: 500 }
+  );
+}
   }
 };
