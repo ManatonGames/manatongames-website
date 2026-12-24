@@ -4,5 +4,8 @@
   "private": true,
   "dependencies": {
     "@cf-wasm/resvg": "^0.5.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
   }
 }
