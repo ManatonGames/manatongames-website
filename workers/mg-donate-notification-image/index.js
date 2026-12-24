@@ -159,7 +159,7 @@ export default {
           <text x="600" y="225" text-anchor="middle"
                 font-family="Noto Sans" font-size="64"
                 font-weight="bold" fill="#60a5fa">
-            ${amount.toLocaleString("en-US")} R$
+            &#xE002; ${amount.toLocaleString("en-US")}
           </text>
 
           <text x="600" y="275" text-anchor="middle"
