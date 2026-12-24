@@ -2,3 +2,8 @@ name = "mg-donate-notification-image-test"
 main = "index.js"
 compatibility_date = "2026-12-23"
 compatibility_flags = ["nodejs_compat"]
+
+[[rules]]
+type = "Data"
+globs = ["**/*.ttf"]
+
