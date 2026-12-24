@@ -1,3 +1,4 @@
+
 import { Resvg } from "@cf-wasm/resvg/workerd";
 import fontData from "./fonts/NotoSans-Regular.ttf";
 import fontBoldData from "./fonts/NotoSans-Bold.ttf";
@@ -103,6 +104,13 @@ export default {
         getAvatarData(recipientAvatar)
       ]);
 
+      const formattedAmount = amount.toLocaleString("en-US");
+
+      // Robux symbol positioning
+      const amountWidth = formattedAmount.length * 36;
+      const contentWidth = amountWidth + 66;
+      const startX = 600 - contentWidth / 2;
+
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg"
              xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -156,11 +164,25 @@ export default {
             DONATED
           </text>
 
-          <text x="600" y="225" text-anchor="middle"
-                font-family="Noto Sans" font-size="64"
-                font-weight="bold" fill="#60a5fa">
-            &#xE002; ${amount.toLocaleString("en-US")}
-          </text>
+          <!-- Robux symbol and donation amount -->
+          <g transform="translate(${startX}, 0)">
+
+            <path
+              d="M10 0 H38 L48 10 V38 L38 48 H10 L0 38 V10 Z
+                 M16 16 H32 V32 H16 Z"
+              transform="translate(0 178)"
+              fill="#60a5fa"
+              fill-rule="evenodd"/>
+
+            <text x="66" y="225"
+                  font-family="Noto Sans"
+                  font-size="64"
+                  font-weight="bold"
+                  fill="#60a5fa">
+              ${formattedAmount}
+            </text>
+
+          </g>
 
           <text x="600" y="275" text-anchor="middle"
                 font-family="Noto Sans" font-size="22"
@@ -174,22 +196,23 @@ export default {
                 fill="#64748b">
             MANATON GAMES • MG DONATE
           </text>
+
         </svg>
       `;
 
       const renderer = await Resvg.async(svg, {
-  fitTo: {
-    mode: "width",
-    value: 1200
-  },
-  font: {
-  fontBuffers: [
-    new Uint8Array(fontData),
-    new Uint8Array(fontBoldData)
-  ],
-  defaultFontFamily: "Noto Sans"
-}
-});
+        fitTo: {
+          mode: "width",
+          value: 1200
+        },
+        font: {
+          fontBuffers: [
+            new Uint8Array(fontData),
+            new Uint8Array(fontBoldData)
+          ],
+          defaultFontFamily: "Noto Sans"
+        }
+      });
 
       const rendered = renderer.render();
 
@@ -209,12 +232,12 @@ export default {
       }
 
     } catch (error) {
-  console.error("MG DONATE PNG ERROR:", error);
+      console.error("MG DONATE PNG ERROR:", error);
 
-  return new Response(
-    "Image generation failed.",
-    { status: 500 }
-  );
-}
+      return new Response(
+        "Image generation failed.",
+        { status: 500 }
+      );
+    }
   }
 };
