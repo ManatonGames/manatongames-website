@@ -1,12 +1,11 @@
-
 {
-  "name": "manatongames-website",
+  "name": "mg-donate-notification-image",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
   "dependencies": {
-    "@neondatabase/serverless": "^1.0.0",
-    "@vercel/og": "^0.8.5",
-    "react": "^19.0.0"
+    "@cf-wasm/resvg": "^0.5.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
   }
 }
