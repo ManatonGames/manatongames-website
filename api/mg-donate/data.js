@@ -81,32 +81,41 @@ async function getPlayerStats(userId) {
         `https://apis.roblox.com/cloud/v2/universes/${UNIVERSE_ID}` +
         `/data-stores/${store}/scopes/global/entries/${key}`;
 
-    try {
-        const entry = await robloxRequest(url);
+    const entry = await robloxRequest(url);
 
-        let value = entry.value;
+    let value = entry.value;
 
-        if (typeof value === "string") {
+    if (typeof value === "string") {
+        try {
             value = JSON.parse(value);
+        } catch {
+            throw new Error("INVALID_PLAYER_STATS_JSON");
         }
-
-        return {
-            userId,
-            Raised: Number(value?.Raised ?? 0),
-            Donated: Number(value?.Donated ?? 0)
-        };
-
-    } catch (error) {
-        if (error.status === 404) {
-            return {
-                userId,
-                Raised: 0,
-                Donated: 0
-            };
-        }
-
-        throw error;
     }
+
+    if (
+        !value ||
+        typeof value !== "object" ||
+        Array.isArray(value)
+    ) {
+        throw new Error("INVALID_PLAYER_STATS_FORMAT");
+    }
+
+    const raised = Number(value.Raised);
+    const donated = Number(value.Donated);
+
+    if (
+        !Number.isFinite(raised) ||
+        !Number.isFinite(donated)
+    ) {
+        throw new Error("INVALID_PLAYER_STATS_VALUES");
+    }
+
+    return {
+        userId,
+        Raised: raised,
+        Donated: donated
+    };
 }
 
 // ==========================================
@@ -141,7 +150,7 @@ async function getLeaderboard(storeName) {
 
 export default async function handler(req, res) {
 
-    // METHOD
+    // METHOD VALIDATION
 
     if (req.method !== "POST") {
         return res.status(405).json({
@@ -150,9 +159,13 @@ export default async function handler(req, res) {
         });
     }
 
-    // ENVIRONMENT
+    // ENVIRONMENT VALIDATION
 
     if (!ROBLOX_API_KEY || !BOT_API_KEY) {
+        console.error(
+            "[MG DONATE DATA API] Missing environment configuration."
+        );
+
         return res.status(500).json({
             success: false,
             error: "Server configuration error."
@@ -173,7 +186,6 @@ export default async function handler(req, res) {
     // REQUEST BODY
 
     const body = req.body || {};
-
     const action = body.action;
 
     try {
@@ -181,7 +193,6 @@ export default async function handler(req, res) {
         // PLAYER STATS
 
         if (action === "stats" || action === "player") {
-
             const userId = String(body.userId || "");
 
             if (!/^\d{1,20}$/.test(userId)) {
@@ -202,7 +213,6 @@ export default async function handler(req, res) {
         // TOP RAISED
 
         if (action === "top-raised") {
-
             const data = await getLeaderboard(
                 DATA_STORES.topRaised
             );
@@ -216,7 +226,6 @@ export default async function handler(req, res) {
         // TOP DONATED
 
         if (action === "top-donated") {
-
             const data = await getLeaderboard(
                 DATA_STORES.topDonated
             );
@@ -241,7 +250,14 @@ export default async function handler(req, res) {
             error.message
         );
 
-        return res.status(error.status === 429 ? 429 : 502).json({
+        const status =
+            error.status === 404 ? 404 :
+            error.status === 403 ? 403 :
+            error.status === 401 ? 401 :
+            error.status === 429 ? 429 :
+            502;
+
+        return res.status(status).json({
             success: false,
             error: "Unable to retrieve MG DONATE data."
         });
