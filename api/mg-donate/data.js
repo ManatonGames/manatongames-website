@@ -4,6 +4,7 @@ import { timingSafeEqual } from "node:crypto";
 // ==========================================
 // MANATON GAMES | MG DONATE
 // OPEN CLOUD DATA API
+// DIAGNOSTIC VERSION
 // ==========================================
 
 const UNIVERSE_ID = "10780264598";
@@ -81,14 +82,26 @@ async function getPlayerStats(userId) {
         `https://apis.roblox.com/cloud/v2/universes/${UNIVERSE_ID}` +
         `/data-stores/${store}/scopes/global/entries/${key}`;
 
+    console.log("[MG DIAGNOSTIC] Player lookup started.");
+    console.log("[MG DIAGNOSTIC] Store:", DATA_STORES.stats);
+    console.log("[MG DIAGNOSTIC] User ID:", userId);
+    console.log("[MG DIAGNOSTIC] Entry key:", `Player_${userId}`);
+
     const entry = await robloxRequest(url);
+
+    console.log("[MG DIAGNOSTIC] Roblox entry received.");
+    console.log("[MG DIAGNOSTIC] Entry ID:", entry.id);
+    console.log("[MG DIAGNOSTIC] Value type:", typeof entry.value);
 
     let value = entry.value;
 
     if (typeof value === "string") {
+        console.log("[MG DIAGNOSTIC] Parsing JSON value.");
+
         try {
             value = JSON.parse(value);
         } catch {
+            console.error("[MG DIAGNOSTIC] Invalid JSON value.");
             throw new Error("INVALID_PLAYER_STATS_JSON");
         }
     }
@@ -98,11 +111,20 @@ async function getPlayerStats(userId) {
         typeof value !== "object" ||
         Array.isArray(value)
     ) {
+        console.error("[MG DIAGNOSTIC] Invalid value format.");
         throw new Error("INVALID_PLAYER_STATS_FORMAT");
     }
 
+    console.log(
+        "[MG DIAGNOSTIC] Available fields:",
+        Object.keys(value)
+    );
+
     const raised = Number(value.Raised);
     const donated = Number(value.Donated);
+
+    console.log("[MG DIAGNOSTIC] Raised:", raised);
+    console.log("[MG DIAGNOSTIC] Donated:", donated);
 
     if (
         !Number.isFinite(raised) ||
@@ -110,6 +132,8 @@ async function getPlayerStats(userId) {
     ) {
         throw new Error("INVALID_PLAYER_STATS_VALUES");
     }
+
+    console.log("[MG DIAGNOSTIC] Player lookup completed.");
 
     return {
         userId,
@@ -150,8 +174,6 @@ async function getLeaderboard(storeName) {
 
 export default async function handler(req, res) {
 
-    // METHOD VALIDATION
-
     if (req.method !== "POST") {
         return res.status(405).json({
             success: false,
@@ -159,20 +181,14 @@ export default async function handler(req, res) {
         });
     }
 
-    // ENVIRONMENT VALIDATION
-
     if (!ROBLOX_API_KEY || !BOT_API_KEY) {
-        console.error(
-            "[MG DONATE DATA API] Missing environment configuration."
-        );
+        console.error("[MG DIAGNOSTIC] Missing environment configuration.");
 
         return res.status(500).json({
             success: false,
             error: "Server configuration error."
         });
     }
-
-    // AUTHENTICATION
 
     const providedKey = req.headers["x-api-key"];
 
@@ -183,14 +199,10 @@ export default async function handler(req, res) {
         });
     }
 
-    // REQUEST BODY
-
     const body = req.body || {};
     const action = body.action;
 
     try {
-
-        // PLAYER STATS
 
         if (action === "stats" || action === "player") {
             const userId = String(body.userId || "");
@@ -210,8 +222,6 @@ export default async function handler(req, res) {
             });
         }
 
-        // TOP RAISED
-
         if (action === "top-raised") {
             const data = await getLeaderboard(
                 DATA_STORES.topRaised
@@ -222,8 +232,6 @@ export default async function handler(req, res) {
                 data
             });
         }
-
-        // TOP DONATED
 
         if (action === "top-donated") {
             const data = await getLeaderboard(
@@ -236,8 +244,6 @@ export default async function handler(req, res) {
             });
         }
 
-        // UNKNOWN ACTION
-
         return res.status(400).json({
             success: false,
             error: "Unknown action."
@@ -245,10 +251,7 @@ export default async function handler(req, res) {
 
     } catch (error) {
 
-        console.error(
-            "[MG DONATE DATA API]",
-            error.message
-        );
+        console.error("[MG DONATE DATA API]", error.message);
 
         const status =
             error.status === 404 ? 404 :
